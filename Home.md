@@ -52,5 +52,6 @@ The `ParseResult` struct is designed to keep track of various parsing outcomes. 
 - Determine how much text was parsed with the `CursorPosition` field.
 
 
-#### Links
+
+
 [Primitives]:https://github.com/AnmolSinha1201/ParserSharp/wiki/Primitives

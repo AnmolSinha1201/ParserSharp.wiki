@@ -5,6 +5,13 @@ Ergonomics are the top priority. Parsing is typically just a minor part of writi
 
 
 ## API and examples.
+Parsers function as a state machine and utilize an instruction mechanism built with "primitives," providing significant flexibility and extensibility. This design also ensures that parsers remain simple and easy for users to understand. Primitives serve as the fundamental components for the various actions a parser can execute. You can learn more about primitives in the [Primitives] section of wiki.
+
+Parsers are stateless, meaning that using them multiple times will produce the same results, provided the parsers themselves haven’t been modified between uses. This makes them thread-safe; multiple threads can use the same parsers simultaneously, as long as the parsers are built in a single thread and remain unchanged by subsequent actions. Essentially, parsers should be considered read-only once created to prevent side effects in multi-threaded environments.
+
+The only "state" a parser maintains is the list of primitives it needs to execute. Modifying this state through methods like `AddToParsingSequence` or other primitive functions will affect all instances of the parser. To create separate instances, use the `Clone` function.
+
+
 ### Creating a basic parser.
 ```cs
 var parser = new Parser()
@@ -43,3 +50,7 @@ The `ParseResult` struct is designed to keep track of various parsing outcomes. 
 - Monitor the success of a parsing operation with the `Success` field.
 - Review the parsing outcomes using the `Result` field.
 - Determine how much text was parsed with the `CursorPosition` field.
+
+
+#### Links
+[Primitives]:https://github.com/AnmolSinha1201/ParserSharp/wiki/Primitives
